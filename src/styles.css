@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Deliberately neutral: no Riot or game branding, colours or artwork.
+ * Light values live in @theme; dark values override the same variables below.
+ */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-canvas: #f2f3f5;
+  --color-surface: #ffffff;
+  --color-sunken: #f6f7f9;
+  --color-felt: #e8ecf2;
+  --color-line: #dde1e8;
+  --color-line-strong: #c2c8d2;
+  --color-ink: #161a22;
+  --color-muted: #566070;
+
+  --color-accent: #3d4fd6;
+  --color-accent-ink: #ffffff;
+  --color-accent-text: #3443c0;
+  --color-accent-soft: #e8ebfd;
+
+  --color-ok: #17794a;
+  --color-ok-soft: #dff5e8;
+  --color-warn: #8a5200;
+  --color-warn-soft: #fdf0d2;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fde4e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0e1014;
+    --color-surface: #171a20;
+    --color-sunken: #12151a;
+    --color-felt: #12151b;
+    --color-line: #2a2f39;
+    --color-line-strong: #3d4452;
+    --color-ink: #e7e9ee;
+    --color-muted: #a0a8b6;
+
+    --color-accent: #5566e8;
+    --color-accent-ink: #ffffff;
+    --color-accent-text: #aab4ff;
+    --color-accent-soft: #1e2347;
+
+    --color-ok: #5fd39a;
+    --color-ok-soft: #10291d;
+    --color-warn: #f1b54a;
+    --color-warn-soft: #2f2409;
+    --color-bad: #ff8a80;
+    --color-bad-soft: #331614;
+  }
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-accent-ink hover:brightness-110;
+  }
+  .btn-quiet {
+    @apply border-line-strong bg-surface text-ink hover:bg-sunken;
+  }
+  .btn-link {
+    @apply text-accent-text cursor-pointer underline underline-offset-2 hover:no-underline;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .badge-neutral {
+    @apply bg-sunken text-muted border-line border;
+  }
+  .badge-accent {
+    @apply bg-accent-soft text-accent-text;
+  }
+  .badge-ok {
+    @apply bg-ok-soft text-ok;
+  }
+  .badge-warn {
+    @apply bg-warn-soft text-warn;
+  }
+  .badge-bad {
+    @apply bg-bad-soft text-bad;
+  }
+
+  .section-title {
+    @apply text-muted text-xs font-semibold tracking-wide uppercase;
+  }
+  .field-input {
+    @apply border-line-strong bg-surface text-ink w-full rounded-md border px-2 py-1.5 text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
